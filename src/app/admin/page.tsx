@@ -1,5 +1,7 @@
 'use client';
 
+// Admin Dashboard Page
+
 import React, { useState } from 'react';
 import { useOrders } from '@/context/OrderContext';
 import { CHEFS } from '../../types';
