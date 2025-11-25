@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useOrders } from '@/context/OrderContext';
-import { CHEFS } from '@/types';
+import { CHEFS } from '../../types';
 import { ArrowLeft, TrendingUp, AlertTriangle, Clock } from 'lucide-react';
 import Link from 'next/link';
 
