@@ -40,3 +40,17 @@ export interface User {
     name: string;
     role: 'Chef' | 'Admin';
 }
+
+export interface Chef {
+    id: string;
+    name: string;
+}
+
+// Chef list for the system
+export const CHEFS: Chef[] = [
+    { id: '1', name: 'Boniface' },
+    { id: '2', name: 'Paul' },
+    { id: '3', name: 'Ken' },
+    { id: '4', name: 'Kennedy' }
+];
+

@@ -1,32 +1,36 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useOrders } from '@/context/OrderContext';
 import { CHEFS } from '@/types';
-import { ArrowLeft, Save, TrendingUp, AlertTriangle, Clock } from 'lucide-react';
+import { ArrowLeft, TrendingUp, AlertTriangle, Clock } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminPage() {
-    const { state, updatePrepTime } = useOrders();
-    const { orders, prepTimes } = state;
+    const { orders } = useOrders();
+
+    // Mock prep times state (can be enhanced later with actual backend)
+    const [prepTimes, setPrepTimes] = useState({
+        'Jollof Rice': 15,
+        'Fried Rice': 15,
+        'Egusi Soup': 20,
+        'Pounded Yam': 10,
+        'Suya': 12,
+    });
+
+    const updatePrepTime = (item: string, time: number) => {
+        setPrepTimes(prev => ({ ...prev, [item]: time }));
+    };
 
     // Calculate Stats
-    const completedOrders = orders.filter(o => o.status === 'Completed');
+    const completedOrders = orders.filter(o => o.status === 'Completed' || o.status === 'Dispatched');
     const totalOrders = completedOrders.length;
 
-    const latenessCount = completedOrders.filter(o => {
-        const created = new Date(o.createdAt).getTime();
-        // In a real app, we'd store completedAt. For now, we'll approximate or skip if not stored.
-        // Since we don't store completedAt in the Order type yet, let's assume current time for calculation or just count 'late' flag if we had it.
-        // We'll use the expectedPrepTime vs actual duration if we had it.
-        // For this demo, let's just count orders that are currently marked late (which is dynamic).
-        // Actually, let's just show stats based on current state.
-        return false; // Placeholder
-    }).length;
+    const latenessCount = 0; // Placeholder for now
 
-    // Chef Stats
+    // Chef Stats - map chef names to CHEFS array
     const chefStats = CHEFS.map(chef => {
-        const chefOrders = completedOrders.filter(o => o.chefId === chef.id);
+        const chefOrders = completedOrders.filter(o => o.chef_name === chef.name);
         const count = chefOrders.length;
         return { ...chef, count };
     });
